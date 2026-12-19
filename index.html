@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070914" />
+  <title>SHADOW CLASH 2.0 — Elemental Arena</title>
+</head>
+<body>
+  <main id="game">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">SC</span><span>SHADOW CLASH <small>MULTIVERSE / 02</small></span></div>
+      <div class="match"><span>CPU BATTLE</span><b id="timer">99</b><span>ROUND 01</span></div>
+      <button id="pauseBtn" class="pause">Ⅱ</button>
+    </header>
+
+    <section class="fight-hud">
+      <div class="fighter-hud">
+        <div class="name-line"><span>PLAYER 01</span><b id="playerName">VEX</b><i id="playerTitle">VOID STRIKER</i></div>
+        <div class="health-track"><div id="playerHealth" class="health player-health"></div></div>
+        <div class="energy-track"><div id="playerEnergy" class="energy"></div></div><div class="special-hint" id="specialHint">SPECIAL POWER: CHARGE TO 100% · PRESS L</div>
+      </div>
+      <div class="versus">VS</div>
+      <div class="fighter-hud enemy-hud">
+        <div class="name-line"><span>CPU / 02</span><b>KAIRA</b><i>NEON WRAITH</i></div>
+        <div class="health-track"><div id="enemyHealth" class="health enemy-health"></div></div>
+        <div class="energy-track"><div id="enemyEnergy" class="energy enemy-energy"></div></div>
+      </div>
+    </section>
+
+    <section id="intro" class="overlay intro roster-screen">
+      <div class="eyebrow">SHADOW CLASH / FIGHTER PROTOCOL</div>
+      <h1>CHOOSE YOUR<br><span>FIGHTER.</span></h1>
+      <p>Five champions. Five elemental styles. Pick your fighter.</p>
+      <div class="roster" id="roster">
+        <button class="roster-card selected" data-fighter="0"><b>VEX</b><span>VOID STRIKER</span><small>FIRE · Aggressive rushdown</small></button>
+        <button class="roster-card" data-fighter="1"><b>KAIRA</b><span>FROST WRAITH</span><small>ICE · Counter and control</small></button>
+        <button class="roster-card" data-fighter="2"><b>ROOK</b><span>STONE TITAN</span><small>EARTH · Heavy impact</small></button>
+        <button class="roster-card" data-fighter="3"><b>MIRA</b><span>TIDAL GHOST</span><small>WATER · Agile flowing combos</small></button>
+        <button class="roster-card" data-fighter="4"><b>OSS</b><span>MARROW KING</span><small>BONE · Dark ranged attacks</small></button>
+      </div>
+      <div class="selected-bio" id="selectedBio">VEX — A relentless close-range fighter who turns heat into explosive pressure.</div>
+      <button id="startBtn" class="primary">ENTER THE ARENA <span>↗</span></button>
+      <div class="intro-note">WASD MOVE · SHIFT DODGE · SPACE JUMP · C GUARD · J PUNCH · K KICK · L SPECIAL</div>
+    </section>
+
+    <section id="result" class="overlay result hidden">
+      <div class="eyebrow">MATCH COMPLETE</div><h2 id="resultTitle">VICTORY</h2>
+      <button id="rematchBtn" class="primary">REMATCH ↗</button>
+    </section>
+
+    <div class="combat-log" id="combatLog">SYSTEM ONLINE / WAITING FOR FIGHTER</div>
+    <div class="desktop-help"><kbd>W A S D</kbd> MOVE <kbd>SHIFT</kbd> DODGE <kbd>SPACE</kbd> JUMP <kbd>J</kbd> PUNCH <kbd>K</kbd> KICK <kbd>1–0</kbd> ELEMENTAL ATTACKS <kbd>L</kbd> SPECIAL</div>
+
+    <div class="mobile-ui">
+      <div class="mobile-move">
+        <button data-hold="w">▲</button>
+        <div><button data-hold="a">◀</button><button data-hold="s">▼</button><button data-hold="d">▶</button></div>
+      </div>
+      <div class="mobile-actions">
+        <button data-press="j">PUNCH</button><button data-press="k">KICK</button>
+        <button data-press="c" class="guard">GUARD</button><button data-press=" ">JUMP</button><button data-press="l" class="special-btn">SPECIAL</button>
+        <button data-attack="0">FIRE</button><button data-attack="2">ICE</button>
+        <button data-attack="4">EARTH</button><button data-attack="6">WATER</button>
+        <button data-attack="8">BONE</button>
+      </div>
+    </div>
+    <div class="screen-vignette"></div><div id="impactFlash" class="impact-flash"></div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
